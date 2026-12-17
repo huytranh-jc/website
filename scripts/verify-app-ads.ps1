@@ -13,6 +13,8 @@
          a bad field-1 is publisher junk data, not a file-format break.
       5. Comment (#...) and blank lines are skipped, not validated.
       6. Encoding: warns (does not fail) if BOM present or line endings are not CRLF.
+      7. Publisher id (field 2) left as a placeholder, e.g. "Account ID" or "xxx".
+         WARN only: ask the publisher for the real id.
 
     Exit code 0 = pass (no errors). Exit code 1 = one or more errors found.
     Warnings alone do not fail the run.
@@ -71,6 +73,8 @@ if ($hasBareLf) {
 
 # --- Line-by-line format checks ---
 $validRel = @('DIRECT', 'RESELLER')
+# Inner whitespace ("Account ID"), or a bare template word / x-run ("PublisherID", "xxx").
+$placeholderId = '\s|^[<\[{]?(your|account|publisher|pub|seller)?[-_]?(id|x{3,})[>\]}]?$'
 $lines = [System.IO.File]::ReadAllLines($Path)   # splits on CR/LF/CRLF; strips terminators
 
 $total    = $lines.Count
@@ -111,6 +115,11 @@ foreach ($raw in $lines) {
     if ($fields[0] -notmatch '\.') {
         $warnings.Add("Line ${lineNo}: domain '$($fields[0])' has no dot (missing TLD / scrambled? likely publisher data) -> $line")
         continue
+    }
+
+    # Check 7: publisher id (field 2) left as a template placeholder. WARN only.
+    if ($fields[1] -match $placeholderId) {
+        $warnings.Add("Line ${lineNo}: publisher id '$($fields[1])' looks like an unfilled placeholder -> $line")
     }
 
     # Check 3: relationship field.
