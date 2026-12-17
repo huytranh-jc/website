@@ -1637,7 +1637,7 @@ xandr.com,13297,RESELLER,f5ab79cb980f11d1
 xandr.com,13799,RESELLER
 xandr.com,15426,RESELLER,f5ab79cb980f11d1
 xandr.com,15840,RESELLER
-xandr.com,17417,RESELLER,f5ab79cb980f11d1
+fyber.com,237897,DIRECT,1ad675c9de6b5176
 yeahmobi.com,114122,RESELLER
 yeahmobi.com,5135302,RESELLER
 yieldmo.com,2754490424016969782,RESELLER
@@ -1651,7 +1651,7 @@ zmaticoo.com,5135224,RESELLER
 zmaticoo.com,5135302,RESELLER
 zoomd.com,88478941,RESELLER
 #Pangle
-pangleglobal.com,Account ID,DIRECT
+pangleglobal.com, 5037258, DIRECT
 opera.com,pub13738037153024,RESELLER,55a0c5fd61378de3
 taurusx.com,80068, RESELLER
 pubmatic.com,168292,RESELLER,5d62403b186f2ace
